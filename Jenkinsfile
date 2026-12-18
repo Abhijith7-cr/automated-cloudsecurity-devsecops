@@ -67,12 +67,22 @@ pipeline {
             steps {
                sh '''
                    docker version
-		   echo "BUILD_NUMBER=$BUILD_NUMBER"
-                   docker build -t cloudsecurity-app:${BUILD_NUMBER} .
-                   docker images cloudsecurity-app
+		        echo "BUILD_NUMBER=$BUILD_NUMBER"
+                        docker build -t cloudsecurity-app:${BUILD_NUMBER} .
+                        docker images cloudsecurity-app
                 '''
             }
-	}
+        }
+        stage('Trivy Container Scan') {
+            steps {
+               sh '''
+                   trivy image \
+                        --format json \
+                        --output security/reports/trivy-report.json \
+                        cloudsecurity-app:${BUILD_NUMBER}
+                '''
+            }
+        }
     }
     post {
         always {
