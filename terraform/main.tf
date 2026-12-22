@@ -3,9 +3,9 @@ terraform {
 }
 
 output "project_name" {
-  value = "Automated Cloud Security & DevSecOps Vulnerability Pipeline"
+  value = var.project_name
 }
 
 output "environment" {
-  value = "local"
+  value = var.environment
 }
