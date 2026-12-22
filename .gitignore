@@ -1,3 +1,9 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
 # Security scan reports
 security/reports/*.json
 # Python
