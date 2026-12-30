@@ -1,3 +1,10 @@
+output "module_project_name" {
+  value = module.project.project_name
+}
+
+output "module_environment" {
+  value = module.project.environment
+}
 module "project" {
   source = "./modules/project"
 
