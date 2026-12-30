@@ -1,3 +1,9 @@
+module "project" {
+  source = "./modules/project"
+
+  project_name = var.project_name
+  environment  = var.environment
+}
 terraform {
   required_version = ">= 1.6.0"
 }
