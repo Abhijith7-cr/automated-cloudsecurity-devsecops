@@ -29,3 +29,38 @@ Docker containers, and cloud infrastructure.
 5. Detect cloud infrastructure misconfigurations.
 6. Implement automated security gates.
 7. Generate vulnerability reports.
+## Terraform Environment Management
+
+Terraform is used to manage local infrastructure configurations.
+
+### Available Workspaces
+
+- Development
+- Testing
+- Production
+
+### Environment Selection
+
+From the terraform directory:
+
+./environment.sh development
+./environment.sh testing
+./environment.sh production
+
+### Configuration Validation
+
+terraform validate
+terraform fmt -check -recursive
+
+### View Outputs
+
+terraform output
+
+### Documentation
+
+For detailed setup instructions, see [Terraform README](terraform/README.md).
+
+### Notes
+
+The current Terraform configuration runs locally.
+No AWS account is required.
